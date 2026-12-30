@@ -5,7 +5,7 @@ from .database import Base
 
 
 class User(Base):
-    __tablename__ = "users"
+    __tablename__ = "fdt_users"
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(String(200), unique=True, index=True)
     password: Mapped[str] = mapped_column(String(200))
@@ -18,7 +18,7 @@ class User(Base):
 
 
 class Session(Base):
-    __tablename__ = "sessions"
+    __tablename__ = "fdt_sessions"
     token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    user_id: Mapped[int] = mapped_column(ForeignKey("fdt_users.id", ondelete="CASCADE"))
     expires: Mapped[float]
